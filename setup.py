@@ -51,6 +51,8 @@ def parse_requirements(fname='requirements.txt', with_version=True):
         else:
             info = {'line': line}
             if line.startswith('-e '):
+                if '#egg=' not in line:
+                    return
                 info['package'] = line.split('#egg=')[1]
             else:
                 # Remove versioning from the package
